@@ -30,13 +30,8 @@ La primera vez instala lo necesario (ffmpeg, deno y las librerías de Python) y 
 ## Versión en la nube
 La misma app corre en Streamlit Community Cloud. Para activarla ahí:
 - `packages.txt` instala ffmpeg en el servidor y `deno` viene en `requirements.txt`.
-- En la configuración de la app (Settings > Secrets) agrega:
-
-```toml
-APP_PASSWORD = "tu-contraseña"
-```
-
-Con eso la página pide contraseña y entrega los MP3 como descarga en el navegador. En la nube las playlists se limitan a 25 videos.
+- Al correr ahí, la página entrega los MP3 como descarga en el navegador. Las playlists se limitan a 25 videos.
+- Opcional: para pedir contraseña, agrega en Settings > Secrets `APP_PASSWORD = "tu-contraseña"`.
 
 ## Si deja de funcionar
 YouTube cambia su sistema seguido. Vuelve a abrir la app con el archivo *Iniciar*: cada vez que arranca actualiza el componente que descarga (yt-dlp).

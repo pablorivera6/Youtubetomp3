@@ -5,8 +5,8 @@ Pega uno o varios links de YouTube (videos o playlists) y los convierte a MP3.
 Funciona de dos formas:
 - En tu computador: guarda los MP3 en una carpeta.
 - En la nube (Streamlit Community Cloud): pide contraseña y entrega los MP3
-  como descarga en el navegador. Se activa sola cuando existe el secreto
-  APP_PASSWORD en la configuración de la app.
+  como descarga en el navegador. Se activa sola al correr en Streamlit Cloud.
+  Si se agrega el secreto APP_PASSWORD, además pide contraseña.
 """
 
 import hmac
@@ -37,15 +37,16 @@ def secreto(nombre):
         return None
 
 
-CLAVE = secreto("APP_PASSWORD")
-MODO_NUBE = bool(CLAVE)
+CLAVE = secreto("APP_PASSWORD")  # opcional: si existe, la página pide contraseña
+# Streamlit Community Cloud monta el repositorio en /mount/src
+MODO_NUBE = bool(CLAVE) or Path("/mount/src").exists() or bool(secreto("MODO_NUBE"))
 COOKIES = secreto("YOUTUBE_COOKIES")  # opcional, por si YouTube bloquea el servidor
 MAX_PLAYLIST_NUBE = 25
 CARPETA_POR_DEFECTO = Path.home() / "Downloads" / "YouTube MP3"
 
 
 # ---------- contraseña (solo en la nube) ----------
-if MODO_NUBE and not st.session_state.get("autenticado"):
+if CLAVE and not st.session_state.get("autenticado"):
     st.title("🎵 YouTube a MP3")
     clave = st.text_input("Contraseña", type="password")
     if clave:
