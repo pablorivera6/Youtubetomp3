@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.mp3
+*.webm
+*.m4a
+.DS_Store
